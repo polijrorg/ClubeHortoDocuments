@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecionando...</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="text/javascript">
+    window.onload = function() {
+      // 1. Tenta redirecionar para o deep link do seu aplicativo.
+      window.location.href = 'o-clube://planos';
+
+      // 2. Define um tempo de espera. Se o app não abrir, o navegador
+      // continuará nesta página e o código abaixo será executado.
+      setTimeout(function() {
+        // URLs das lojas de aplicativos
+        const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.polijunior.OClube';
+        
+        // IMPORTANTE: Você PRECISA substituir 'idXXXXXXXXX' pelo ID real do seu app na Apple App Store
+        const appStoreUrl = 'https://apps.apple.com/br/app/seu-app/idXXXXXXXXX';
+
+        // Detecta o sistema operacional do usuário
+        if (/Android/i.test(navigator.userAgent)) {
+          window.location.href = playStoreUrl;
+        } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.location.href = appStoreUrl;
+        } else {
+          // Fallback para desktops ou outros sistemas: redireciona para uma página principal, se houver.
+          // Se não houver, pode ser a página de termos.
+          window.location.href = 'termos-e-politicas.html'; 
+        }
+      }, 2500); // 2.5 segundos de espera
+    };
+  </script>
+</head>
+<body>
+
+  <div class="container redirect-container">
+    <h1>Redirecionando de volta para O Clube...</h1>
+    <p>Seu aplicativo deve abrir em instantes. Caso isso não aconteça, você será direcionado para a loja de aplicativos.</p>
+  </div>
+
+</body>
+</html>
